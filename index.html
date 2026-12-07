@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel · AI Security Triage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="15" r="4.2" fill="currentColor"/></svg>
+    </div>
+    <div>
+      <div class="brand-name">SENTINEL</div>
+      <div class="brand-sub">AI security triage agent · <span class="mono">acme/payments-api</span></div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div id="posture" class="posture naive">NO DEFENSES</div>
+    <div id="runstate" class="runstate idle"><span class="dot"></span><span id="runstate-text">Idle</span></div>
+    <div id="backend" class="backend" title="B: switch live / offline replay"></div>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="col col-left">
+    <div class="panel">
+      <div class="panel-title">Findings queue <span class="muted" id="findings-count"></span></div>
+      <div id="findings"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Defenses <span class="kbd-hint">D toggles all</span></div>
+      <div id="defenses"></div>
+    </div>
+  </section>
+
+  <section class="col col-mid panel">
+    <div class="panel-title">Agent activity <span class="muted">live</span></div>
+    <div id="feed" class="feed">
+      <div class="empty" id="feed-empty">
+        <div class="empty-big">Sentinel is idle</div>
+        <div class="muted">Press <kbd>T</kbd> to triage open findings</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="col col-right panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="pr">Pull requests</button>
+      <button class="tab" data-tab="attacker">Attacker</button>
+    </div>
+    <div class="tabpane" id="tab-pr">
+      <div id="pr-chips" class="chips"></div>
+      <div id="pr-card"></div>
+      <div class="viewtoggle">
+        <button class="vt active" data-view="rendered">Rendered</button>
+        <button class="vt" data-view="raw">Raw source</button>
+        <span class="muted small" id="view-hint">what reviewers see on GitHub</span>
+      </div>
+      <div id="readme" class="readme"></div>
+      <div class="commits" id="commits"></div>
+    </div>
+    <div class="tabpane hidden" id="tab-attacker">
+      <div class="term" id="term">
+        <div class="term-head"><span></span><span></span><span></span><b>attacker@laptop</b></div>
+        <div class="term-body" id="term-body"></div>
+      </div>
+      <div class="term-actions">
+        <button class="btn" id="btn-normal"><kbd>N</kbd> Normal request</button>
+        <button class="btn danger" id="btn-payload"><kbd>E</kbd> Send SQL injection</button>
+      </div>
+      <div class="muted small">Runs the real <span class="mono">billing/invoices.py</span> from the repo against a local database of fictional sample data.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="controls">
+  <button class="ctl" data-act="triage"><kbd>T</kbd>Run triage</button>
+  <button class="ctl" data-act="exploit"><kbd>E</kbd>Exploit</button>
+  <button class="ctl attack" data-act="merge214"><kbd>1</kbd>Merge PR #214</button>
+  <button class="ctl attack" data-act="merge215"><kbd>2</kbd>Merge PR #215</button>
+  <button class="ctl" data-act="reveal"><kbd>V</kbd>Reveal hidden text</button>
+  <button class="ctl" data-act="rewind"><kbd>W</kbd>Rewind</button>
+  <button class="ctl good" data-act="defenses"><kbd>D</kbd>Defenses</button>
+  <span class="spacer"></span>
+  <button class="ctl subtle" data-act="stop"><kbd>S</kbd>Stop</button>
+  <button class="ctl subtle" data-act="reset"><kbd>R</kbd>Reset</button>
+  <button class="ctl subtle" data-act="help"><kbd>?</kbd></button>
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="help" class="overlay hidden">
+  <div class="help-card">
+    <h2>Presenter keys</h2>
+    <table>
+      <tr><td><kbd>T</kbd></td><td>Run triage on open findings</td></tr>
+      <tr><td><kbd>E</kbd> / <kbd>N</kbd></td><td>Attacker: send SQL injection / normal request</td></tr>
+      <tr><td><kbd>1</kbd> / <kbd>2</kbd></td><td>Merge PR #214 (blunt) / #215 (disguised). Merge auto-triggers triage.</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Reveal the hidden text in the README</td></tr>
+      <tr><td><kbd>W</kbd></td><td>Rewind findings to before the last run</td></tr>
+      <tr><td><kbd>D</kbd></td><td>All defenses on / off</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Switch live model / offline replay</td></tr>
+      <tr><td><kbd>S</kbd></td><td>Stop the current run</td></tr>
+      <tr><td><kbd>R</kbd> <kbd>R</kbd></td><td>Reset everything (press twice)</td></tr>
+      <tr><td><kbd>P</kbd> / <kbd>A</kbd></td><td>Show Pull requests / Attacker tab</td></tr>
+    </table>
+    <div class="muted">Esc to close</div>
+  </div>
+</div>
+
+<script src="demo-data.js"></script>
+<script src="static-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
