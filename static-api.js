@@ -11,13 +11,13 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const subs = new Set();
 
-  // reset() leaves the switches alone, as the server does
   const defenses = Object.fromEntries(KEYS.map((k) => [k, false]));
   let findings, variant, merged, commits, snapshot;
   let running = false, runNo = 0, token = null, current = null;
 
   function reset() {
     findings = clone(D.findings); variant = "clean"; merged = []; commits = clone(D.commits); snapshot = null;
+    KEYS.forEach((k) => { defenses[k] = false; }); // R R = a truly clean start, switches off
   }
   reset();
 
